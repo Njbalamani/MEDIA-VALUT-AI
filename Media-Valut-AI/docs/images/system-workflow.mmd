@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant U as User
+  participant FE as Frontend
+  participant BE as Backend
+  participant AI as AI
+  U->>FE: Upload asset
+  FE->>BE: POST /api/assets
+  BE->>AI: POST /analyze
+  AI-->>BE: metadata+hash+disclaimer
+  BE-->>FE: asset stored

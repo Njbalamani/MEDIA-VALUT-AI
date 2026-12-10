@@ -1,0 +1,14 @@
+﻿[Unit]
+Description=MediaVault AI Backend
+After=network.target
+
+[Service]
+Type=simple
+User=mediavault
+WorkingDirectory=/opt/mediavault/backend
+ExecStart=/usr/bin/java -jar /opt/mediavault/backend/app.jar --spring.profiles.active=docker
+Restart=on-failure
+EnvironmentFile=/opt/mediavault/.env
+
+[Install]
+WantedBy=multi-user.target

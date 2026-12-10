@@ -1,0 +1,120 @@
+{
+  "base": "http://localhost:18080",
+  "results": [
+    {
+      "test": "backend health",
+      "pass": true,
+      "detail": "{'status': 'UP'}"
+    },
+    {
+      "test": "login admin",
+      "pass": true,
+      "detail": "{'email': 'admin@mediavault.ai', 'role': 'ADMIN', 'fullName': 'Admin User'}"
+    },
+    {
+      "test": "invalid login rejected",
+      "pass": true,
+      "detail": "{'error': 'Invalid credentials', 'status': 401}"
+    },
+    {
+      "test": "auth/me",
+      "pass": true,
+      "detail": "{'id': 2, 'email': 'admin@mediavault.ai', 'fullName': 'Admin User', 'role': 'ADMIN'}"
+    },
+    {
+      "test": "unauth assets blocked",
+      "pass": true,
+      "detail": "(401, {'error': 'Unauthorized', 'status': 401})"
+    },
+    {
+      "test": "invalid token blocked",
+      "pass": true,
+      "detail": "(401, {'error': 'Unauthorized', 'status': 401})"
+    },
+    {
+      "test": "register user",
+      "pass": true,
+      "detail": "{'email': 'test06ea18@example.com', 'role': 'CREATOR'}"
+    },
+    {
+      "test": "upload asset",
+      "pass": true,
+      "detail": "{'id': 2, 'title': 'Test Poster', 'mediaType': 'IMAGE', 'sha256': '757a96344fd510970cf9cc8aa0287107611f8bc16a3bf12c67b76421d5308191'}"
+    },
+    {
+      "test": "list assets",
+      "pass": true,
+      "detail": "count=2"
+    },
+    {
+      "test": "search assets",
+      "pass": true,
+      "detail": "count=2"
+    },
+    {
+      "test": "asset detail + AI analysis",
+      "pass": true,
+      "detail": "{'aiStatus': 'ok', 'mediaKind': 'image', 'hasHash': True}"
+    },
+    {
+      "test": "download asset",
+      "pass": true,
+      "detail": "{'bytes': 161, 'contentType': 'image/png'}"
+    },
+    {
+      "test": "add ownership",
+      "pass": true,
+      "detail": "{'id': 2, 'assetId': 2, 'rightsHolderName': 'Ari Creator', 'rightsHolderEmail': 'creator@mediavault.ai', 'ownershipPercent': 100.0, 'proofReference': 'CONTRACT-001', 'createdAt': '2026-12-11T03:33:52.788433849Z'}"
+    },
+    {
+      "test": "create license",
+      "pass": true,
+      "detail": "{'id': 3, 'status': 'ACTIVE', 'royaltyRate': 12.5, 'assetTitle': 'Test Poster'}"
+    },
+    {
+      "test": "expired license status",
+      "pass": true,
+      "detail": "{'id': 4, 'status': 'EXPIRED', 'endDate': '2020-12-31'}"
+    },
+    {
+      "test": "list licenses",
+      "pass": true,
+      "detail": "count=4"
+    },
+    {
+      "test": "create royalty",
+      "pass": true,
+      "detail": "{'id': 2, 'licenseId': 3, 'assetTitle': 'Test Poster', 'grossRevenue': 2000.0, 'royaltyRate': 12.5, 'amountDue': 250.0, 'periodLabel': '2026-Q2', 'status': 'PENDING', 'createdAt': '2026-12-11T03:33:52.960697845Z'}"
+    },
+    {
+      "test": "list royalties",
+      "pass": true,
+      "detail": "count=2"
+    },
+    {
+      "test": "dashboard",
+      "pass": true,
+      "detail": "{'totalAssets': 2, 'activeLicenses': 2, 'expiringSoon': 2, 'totalRoyaltyDue': 500.0}"
+    },
+    {
+      "test": "audit log",
+      "pass": true,
+      "detail": "count=14"
+    },
+    {
+      "test": "ai health via backend",
+      "pass": true,
+      "detail": "{'status': 'ok', 'service': 'mediavault-ai', 'disclaimer': 'AI analysis is a heuristic signal for discovery only. It is NOT proof of copyright infringement or legal ownership.'}"
+    },
+    {
+      "test": "persistence/detail reload",
+      "pass": true,
+      "detail": "{'ownerships': 1, 'licenses': 2}"
+    }
+  ],
+  "summary": {
+    "passed": 22,
+    "failed": 0,
+    "total": 22
+  }
+}

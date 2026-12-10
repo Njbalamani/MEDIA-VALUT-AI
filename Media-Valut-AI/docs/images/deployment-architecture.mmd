@@ -1,0 +1,6 @@
+flowchart LR
+  Browser-->Nginx[Frontend Nginx]
+  Nginx-->API[Spring Boot]
+  API-->PG[(Postgres)]
+  API-->AI[FastAPI]
+  API-->Vol[(Uploads Volume)]

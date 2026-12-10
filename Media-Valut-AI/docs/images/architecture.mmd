@@ -1,0 +1,7 @@
+flowchart TB
+  U[Browser]-->FE[React Frontend]
+  FE-->|REST JWT|BE[Spring Boot API]
+  BE-->DB[(H2/PostgreSQL)]
+  BE-->FS[(Uploads Storage)]
+  BE-->|/analyze|AI[FastAPI AI]
+  AI-->BE
